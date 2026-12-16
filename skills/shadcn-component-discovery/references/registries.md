@@ -1,6 +1,8 @@
 # shadcn-Compatible Registry Catalog
 
-Curated catalog of registries that work with the shadcn CLI and MCP, organized by specialty. Recommendations here are for narrowing the field quickly — for an exhaustive live list, see the canonical aggregator at [shadcn.io/awesome/registries](https://www.shadcn.io/awesome/registries).
+Curated catalog of registries that work with the shadcn CLI and MCP, organized by specialty. Recommendations here are for narrowing the field quickly.
+
+> **Snapshot, last reviewed April 2026.** Registries change fast. For the live list, fetch the official directory index at `https://ui.shadcn.com/r/registries.json` (every directory registry with its install URL and a health status and score) and prefer registries marked healthy. A house registry named in the project's rules always comes before anything here.
 
 ## Core Registries
 

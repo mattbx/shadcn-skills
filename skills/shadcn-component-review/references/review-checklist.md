@@ -38,7 +38,7 @@ For simple reviews, run through this minimal checklist:
 **Canon:**
 
 - [ ] `gap-*` in flex/grid, never `space-y-*`/`space-x-*` or child margins
-- [ ] Tailwind spacing scale values only (1, 1.5, 2, 4, 6, 8, 10, 12, 16 — not 3, 5, 7)
+- [ ] Tailwind spacing scale values only, matching the nearest stock component (stock uses `gap-0.5`, `gap-1.5`, `gap-3` too)
 - [ ] No arbitrary pixel values unless genuinely necessary (`gap-[13px]` is a smell)
 - [ ] Responsive pattern: `gap-X md:gap-Y` (smaller mobile, larger desktop)
 - [ ] Padding follows standard Tailwind scale
@@ -92,7 +92,7 @@ grep -rE 'rounded-\[' <path>
 - [ ] Mobile-first baseline — designed for < 768px first, enhanced at `md:` and `lg:`
 - [ ] Responsive spacing uses `gap-X md:gap-Y` (not pure desktop-first)
 - [ ] Responsive typography uses `text-base md:text-lg` etc.
-- [ ] Interactive elements have minimum ~44px touch target on mobile
+- [ ] Interactive elements have a comfortable touch target on mobile, reached with a hit-area utility or pseudo-element, not by resizing stock controls
 - [ ] `min-w-0` on flex children that contain text (prevents overflow)
 - [ ] Long text uses `truncate` or `line-clamp-*` where appropriate
 
