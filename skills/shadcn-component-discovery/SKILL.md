@@ -19,6 +19,16 @@ When both skills apply, this one runs first (discovery), then the official skill
 
 Search before building. Most UI needs have been solved in the shadcn ecosystem. The cost of a 10-second registry check is almost always less than custom-building something that already exists.
 
+## Project Rules Come First
+
+Before searching, check whether the project has its own shadcn conventions: `.claude/rules/shadcn.md`, `AGENTS.md`, `CLAUDE.md`, or a `registries` block in `components.json`. If they name a house registry (a team's own registry of components and blocks), or set rules about what may be installed, follow them over anything in this skill.
+
+Search order:
+
+1. **The house registry**, if the project has one (e.g. `npx shadcn@latest list <owner>/<repo>` for a GitHub registry, or `@namespace` from `components.json`). The team has already vetted it.
+2. **Official shadcn** (`@shadcn`, blocks) for primitives and stock patterns.
+3. **Community registries**, filtered by fit (below).
+
 ## When to Trigger
 
 **Proactive triggers** (activate before writing any component code):
@@ -151,7 +161,7 @@ Use a short table when 3+ options are genuinely viable and trade off differently
 - **Install chosen**: Run the `add` command, then customize via props / composition as needed
 - **See more**: Return additional matches, continue pagination
 - **View code**: Fetch example via `get_item_examples_from_registries` or the registry's demo URL
-- **Build custom**: Proceed — but reference the closest existing component for composition patterns (CVA, `cn()`, `data-slot`, semantic tokens)
+- **Build custom**: Proceed — but reference the closest existing component for composition patterns (CVA, `cn()`, `data-slot`, semantic tokens). If the project has a house registry, build the component there first and install it into the app, so other projects can reuse it.
 
 ## Search Strategy
 
@@ -186,6 +196,22 @@ Short, concrete nouns work best. Keep queries to 1–3 words.
 | Style variants (brutalist, retro, glass) | See `references/registries.md` |
 
 For the full catalog including URLs, configuration snippets, and registry specialties, see [references/registries.md](references/registries.md).
+
+### Judge the Fit
+
+A registry item that installs cleanly can still bring its own design decisions. Rate each candidate before recommending it:
+
+| Fit | Meaning | Use in |
+|---|---|---|
+| **Native** | Official, or built only from shadcn primitives and theme tokens | Anywhere, including app screens |
+| **Close** | Installs with the CLI and uses tokens, but adds its own spacing, motion or structure | App screens, after a quick look at the source |
+| **Own look** | Brings its own colours, effects or visual style | Marketing and landing pages only |
+
+If the project separates app screens from marketing pages (a lint override, a folder rule), recommend only Native or Close items for app screens. Read the item with `npx shadcn@latest view <item>` before calling it Native: check for raw palette colours, arbitrary values and inline styles.
+
+### Keep the List Current
+
+`references/registries.md` is a snapshot. For the live list, fetch the official directory index at `https://ui.shadcn.com/r/registries.json`: every registry in the shadcn directory, with its install URL, item count and a health status and score. Prefer registries marked healthy. Don't rank by item count; icon packs top that list.
 
 ## Response Requirements
 
@@ -262,7 +288,7 @@ Skip anything beyond this unless the user asks. Brevity respects flow.
 - Skip searching because "it's faster to build" (it usually isn't)
 - Dump the full search-result list — curate
 - Present registries the user hasn't configured without mentioning the `components.json` step
-- Recommend unmaintained or abandoned registries (check `references/registries.md` for current status)
+- Recommend unmaintained or abandoned registries (check the health status in `registries.json`)
 
 ## Resources
 

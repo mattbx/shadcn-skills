@@ -34,6 +34,11 @@ Reviews catch drift. Even with the official skill enforcing rules during generat
 - "Does this follow the patterns?"
 - "Audit this layout"
 
+## Before Reviewing: Project Rules and Lint
+
+1. **Read the project's own rules first.** If the project has `.claude/rules/shadcn.md`, `AGENTS.md` or `CLAUDE.md` with shadcn conventions, those win wherever they differ from this skill. This skill reviews against shadcn canon; a project's rules can be stricter or allow more (for example a marketing zone).
+2. **Run the project's lint before reading by eye.** If the project uses `@shadcn/lint` (often through `pnpm check` or `pnpm lint`), run it and report its findings as-is. Then spend the review on what lint can't see: composition, components that should have been installed, states, responsive behaviour and accessibility.
+
 ## Before Reviewing: Project Context
 
 Before applying theme-specific patterns, understand the project. If the shadcn CLI is available, run:
@@ -69,7 +74,7 @@ Spacing is where most drift happens. Check against the project's visual style â€
 **Universal rules (apply to all themes):**
 
 - Use `gap-*` in flex/grid containers, never `space-y-*` / `space-x-*` or margins
-- Use Tailwind's standard spacing scale (multiples of 4px: 1, 1.5, 2, 4, 6, 8 â€” avoid 3, 5, 7)
+- Use Tailwind's spacing scale, not arbitrary values (`gap-[13px]`). Odd steps are fine: stock primitives use `gap-0.5`, `gap-1.5` and `gap-3`. Match the stock component nearest to what you're reviewing
 - Use `size-*` when width and height are equal (`size-10` not `w-10 h-10`)
 - Responsive spacing uses `gap-X md:gap-Y` pattern
 
@@ -104,7 +109,7 @@ Check the component can be reused without modification.
 ### Step 5: Responsive & Accessibility
 
 - Mobile-first baseline (< 768px design), progressive enhancement via `md:`, `lg:`
-- Touch targets minimum ~44px on interactive elements
+- Touch targets are comfortable on touch screens. Don't resize stock controls to get there (that drifts from the style); use the project's hit-area utility if it has one, or an invisible pseudo-element that extends the target
 - `min-w-0` on flex children to prevent overflow
 - Semantic HTML (buttons are `<button>`, not styled `<div>`)
 - Focus-visible states present (`focus-visible:ring-*`, `focus-visible:border-*`)
@@ -141,7 +146,7 @@ const buttonVariants = cva(
 type ButtonProps = React.ComponentProps<"button"> & VariantProps<typeof buttonVariants>
 ```
 
-Extend with new variants; don't modify the base layer.
+Use the variants a component already has. A new variant on a stock primitive is a design decision: flag it for the user rather than adding it, and if they agree, record the change the way the project tracks edits to stock files (for example a patch). Your own components can add variants freely.
 
 ### cn() Utility
 
